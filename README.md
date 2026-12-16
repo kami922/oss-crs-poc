@@ -1,0 +1,20 @@
+# OSS-CRS proofs of concept
+
+Small fuzzing and static-analysis exercises I did in December 2026 while applying
+to the OpenSSF OSS-CRS mentorship (LFX, Winter 2027). Each part has a notes file
+with the commands, the results and the limits.
+
+| Part | What | Where |
+|---|---|---|
+| 1 | A native Go fuzz test for GoReSym's `parseRtypeGeneric` found a panic on a 1-byte input; fixed with a length check | [kami922/GoReSym, branch `fuzz-poc`](https://github.com/kami922/GoReSym/tree/fuzz-poc), see `FUZZ_POC_NOTES.md` |
+| 2 | A semgrep rule for the flags comparison bug that got GoReSym PR #38 reverted | [`part2-semgrep/`](part2-semgrep/) |
+| 3 | A small C parser fuzzed with libFuzzer and AFL++, crashes debugged in GDB, three bugs fixed | [`part3-c-afl/`](part3-c-afl/) |
+
+Part 1 lives in my GoReSym fork because Mandiant archived the upstream repository
+in December 2026.
+
+The parser in Part 3 is a practice target written for this exercise. Its first
+version, kept as `buildinfo.c.orig`, trusts length fields read from the file.
+
+Tools: Go 1.27.3, semgrep 1.189.0, clang 21 with libFuzzer and AddressSanitizer,
+AFL++ and GDB 17.1, on Ubuntu 26.04.

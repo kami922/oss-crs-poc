@@ -1,0 +1,25 @@
+rules:
+  - id: flag-byte-equality
+    languages: [go]
+    severity: WARNING
+    message: >-
+      '$F' looks like a set of bit flags but is compared with == or != against
+      the number $C. That is true only for one exact combination of bits, so a
+      different or missing bit silently changes the result. Test the bit you mean
+      with a mask instead, for example '$F & bit != 0'. This is the bug that got
+      GoReSym PR #38 reverted: 'flag[0] == 3' treated unexported tagged fields as
+      untagged.
+    patterns:
+      - pattern-either:
+          - pattern: $F[$I] == $C
+          - pattern: $F[$I] != $C
+          - pattern: $F == $C
+          - pattern: $F != $C
+      # the left side is named like a flag value: flag, flags, tflag, typeFlags, _type.flags
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^.*flags?$
+      # the right side is a non-zero integer literal (== 0 means "no flags set" and is fine)
+      - metavariable-regex:
+          metavariable: $C
+          regex: ^(0[xX]0*[1-9a-fA-F][0-9a-fA-F]*|[1-9][0-9]*)$
