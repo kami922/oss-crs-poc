@@ -8,7 +8,7 @@ with the commands, the results and the limits.
 |---|---|---|
 | 1 | A native Go fuzz test for GoReSym's `parseRtypeGeneric` found a panic on a 1-byte input; fixed with a length check | [kami922/GoReSym, branch `fuzz-poc`](https://github.com/kami922/GoReSym/tree/fuzz-poc), see `FUZZ_POC_NOTES.md` |
 | 2 | A semgrep rule for the flags comparison bug that got GoReSym PR #38 reverted | [`part2-semgrep/`](part2-semgrep/) |
-| 3 | A small C parser fuzzed with libFuzzer and AFL++, crashes debugged in GDB, three bugs fixed | [`part3-c-afl/`](part3-c-afl/) |
+| 3 | A small C parser fuzzed with libFuzzer and AFL++, crashes debugged in GDB, three bugs fixed; then packaged as an OSS-Fuzz project and run through OSS-CRS, whose crs-libfuzzer found 216 crash inputs that all replay clean on the fixed code | [`part3-c-afl/`](part3-c-afl/) |
 
 Part 1 lives in my GoReSym fork because Mandiant archived the upstream repository
 in December 2026.

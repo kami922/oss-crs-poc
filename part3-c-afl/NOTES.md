@@ -88,6 +88,47 @@ Round 2 crash file `round2-crashes/crash-7452bdb3...`: `sizeof(bi->path) = 64`,
 and the write was to `path[64]`, one past the end (GDB shows `i = 65` because the
 `i++` had already run). `mod_end - q = 76` more bytes were waiting to be copied.
 
+## Through OSS-CRS
+
+The same original parser, packaged as an OSS-Fuzz project and run through OSS-CRS
+with its `crs-libfuzzer` CRS (16 December 2026). The project files are in
+`oss-fuzz-project/`:
+
+| File | What it does |
+|---|---|
+| `project.yaml` | C, AddressSanitizer, libFuzzer |
+| `Dockerfile` | OSS-Fuzz base-builder image; clones this repo |
+| `build.sh` | builds `buildinfo.c.orig` with the harness into `$OUT/fuzz_buildinfo`, plus a seed corpus zip with the `go` command's build-info section |
+
+Results:
+- `oss-crs build-target`: built on the first try once the base image was pulled.
+- `oss-crs run`: crs-libfuzzer wrote **216 POVs** (crash inputs) within 5 seconds; `--early-exit` then stopped the run. No LLM was used.
+- The POVs were replayed against a libFuzzer build of `buildinfo.c.orig`: 62 hit bug 1 (line 57) and 154 hit bug 2 (line 67), both heap over-reads.
+- As in round 1 above, none reached bug 3; the shallow bugs hide it.
+- All 216 replayed against the fixed parser (`bin/fuzz-libfuzzer`) run clean, so the three fixes cover every crash OSS-CRS found.
+
+Commands, run from an OSS-CRS checkout. `compose-libfuzzer.yaml` is the CI smoke
+test's compose file sized for this machine; `oss-crs prepare` had already been run
+with it.
+
+```bash
+uv run oss-crs build-target --compose-file compose-libfuzzer.yaml --work-dir WORK \
+  --fuzz-proj-path PATH/part3-c-afl/oss-fuzz-project \
+  --target-source-path PATH/oss-crs-poc --build-id part3
+uv run oss-crs run --compose-file compose-libfuzzer.yaml --work-dir WORK \
+  --fuzz-proj-path PATH/part3-c-afl/oss-fuzz-project \
+  --target-source-path PATH/oss-crs-poc --target-harness fuzz_buildinfo \
+  --timeout 300 --build-id part3 --run-id part3-libfuzzer --early-exit
+uv run oss-crs artifacts ... --target-harness fuzz_buildinfo --build-id part3 --run-id part3-libfuzzer
+```
+
+Problems on the way, for next time:
+- `--target-source-path` must be the root of a git repository (OSS-CRS reads its
+  commit), so it points at the repo root and `build.sh` changes into `part3-c-afl`.
+- The first build failed with `lookup ghcr.io: Temporary failure in name resolution`
+  (the router's DNS is flaky inside Docker builds). Pulling the base image first with
+  `docker pull ghcr.io/aixcc-finals/base-builder:v1.3.0` avoided the lookup.
+
 ## Commands
 
 ```bash

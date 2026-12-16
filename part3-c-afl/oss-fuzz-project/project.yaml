@@ -1,0 +1,6 @@
+language: c
+sanitizers:
+  - address
+main_repo: 'https://github.com/kami922/oss-crs-poc.git'
+fuzzing_engines:
+  - libfuzzer
