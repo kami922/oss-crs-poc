@@ -98,7 +98,7 @@ syms := make([]COFFSymbol, fh.NumberOfSymbols)
 
 `NumberOfSymbols` is a 32-bit field of the PE file header, used without a limit.
 POV `e88de57a...` is 121 bytes. go-118-fuzz-build turns it into a 101-byte `data`
-argument, and `readCOFFSymbols` then asks for 42,681,876,460 bytes (about 42.7 GB).
+argument, and `readCOFFSymbols` then asks for 42,614,128,620 bytes (about 42.6 GB).
 The trace is in `results/crash_trace_readCOFFSymbols.txt`.
 
 This is not a new bug. GoReSym carries an old copy of Go's `debug/pe`, and
