@@ -67,7 +67,8 @@ build already produces libFuzzer binaries.
 ## Results
 
 **Stage 1** (run `agentpoc-hg2`): the agent finished in 18.7 minutes (52 turns),
-exited 0 and submitted two harnesses.
+exited 0 and submitted two harnesses. At API prices its model usage came to about
+$1.41 (see "Usage").
 
 | Harness | File | What it calls |
 |---|---|---|
