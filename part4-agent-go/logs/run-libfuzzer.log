@@ -1,0 +1,288 @@
+Validate Configuration for Running
+START Validate required inputs for CRS targets
+OK Validate required inputs for CRS targets
+START Validate required environment variables for CRS targets
+OK Validate required environment variables for CRS targets
+Setting up Target goresym
+CRS Compose Check Target Built
+START crs-libfuzzer
+START Check build outputs for build
+START 
+<agent-poc>/workdir-lf/crs_compose/996d0e808163/add
+ress/builds/agentlf-3015a6/crs/crs-libfuzzer/goresym_e5a24fc65b00/BUILD_OUT_DIR/
+build
+FAIL 
+<agent-poc>/workdir-lf/crs_compose/996d0e808163/add
+ress/builds/agentlf-3015a6/crs/crs-libfuzzer/goresym_e5a24fc65b00/BUILD_OUT_DIR/
+build
+FAIL Check build outputs for build
+FAIL crs-libfuzzer
+Setting up Target goresym
+CRS Compose Build Target
+START crs-libfuzzer
+START build
+START Prepare docker compose file
+OK Prepare docker compose file
+START Prepare docker images defined in docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_8nkgywenai -f /tmp/4p48k1iz3o/docker-compose.yaml
+build
+CWD: .
+ Image crs_8nkgywenai-target_builder Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 829B done
+#1 DONE 0.0s
+#2 [internal] load build definition from builder.Dockerfile
+#2 transferring dockerfile: 356B done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG $target_base_image 
+results in empty or invalid base image name (line 2)
+#2 DONE 0.0s
+#3 [internal] load metadata for docker.io/library/goresym:e5a24fc65b00
+#3 DONE 0.0s
+#4 [internal] load metadata for docker.io/library/oss-crs-deps:latest
+#4 DONE 0.0s
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+#6 [internal] load build context
+#6 transferring context: 62B done
+#6 DONE 0.0s
+#7 FROM 
+docker.io/library/oss-crs-deps:latest@sha256:fdef97132c0b4ee9861e51628fcbe7ce18f
+9197b5d5b724db78d72b5c6cfba67
+#7 resolve 
+docker.io/library/oss-crs-deps:latest@sha256:fdef97132c0b4ee9861e51628fcbe7ce18f
+9197b5d5b724db78d72b5c6cfba67 0.0s done
+#7 DONE 0.0s
+#8 [stage-0 1/5] FROM 
+docker.io/library/goresym:e5a24fc65b00@sha256:7b4b5d26bd924ca701c83470f888c113a9
+77d79443f5f724a2b8cbebf59ae6d0
+#8 resolve 
+docker.io/library/goresym:e5a24fc65b00@sha256:7b4b5d26bd924ca701c83470f888c113a9
+77d79443f5f724a2b8cbebf59ae6d0 0.0s done
+#8 DONE 0.0s
+#9 [stage-0 4/5] COPY --from=oss-crs-deps /usr/local/bin/rsync 
+/usr/local/bin/rsync
+#9 CACHED
+#10 [stage-0 3/5] COPY --from=oss-crs-deps /usr/local/bin/libCRS 
+/usr/local/bin/libCRS
+#10 CACHED
+#11 [stage-0 2/5] COPY --from=oss-crs-deps /nix/store /nix/store
+#11 CACHED
+#12 [stage-0 5/5] COPY bin/compile_target /usr/local/bin/compile_target
+#12 CACHED
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest 
+sha256:1e823f5afd85afb8065ee65e4000974a79c85a6416e566f308644bd4bb973298 done
+#13 exporting config 
+sha256:97e422446ee12356cdec6514b0e2f6348c2d1041307442260d0d2adf480603ef done
+#13 exporting attestation manifest 
+sha256:8241a8f3b33bbb5508b5c398424f4e507877fa2d0bf045b55f5e7a2bd208a29e done
+#13 exporting manifest list 
+sha256:9d575e2b62a6f983d78a794fe119b5d65700c03152ebed1c72d9dfb1b21eb63e
+#13 exporting manifest list 
+sha256:9d575e2b62a6f983d78a794fe119b5d65700c03152ebed1c72d9dfb1b21eb63e done
+#13 naming to docker.io/library/crs_8nkgywenai-target_builder:latest done
+#13 unpacking to docker.io/library/crs_8nkgywenai-target_builder:latest done
+#13 DONE 0.1s
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image crs_8nkgywenai-target_builder Built
+OK Prepare docker images defined in docker compose file
+START Build target by executing the docker compose
+Command: docker inspect --format {{json .RootFS.Layers}} 
+crs_8nkgywenai-target_builder
+CWD: .
+["sha256:9d592720ced4a7a4ddf16adef8a126e4c8c49f22114de769343320b37674321e","sha2
+56:11245db59aded6644598b4a21332bd92fa373257bd23be1103e2342d27db0a2a","sha256:fff
+ab8aa1d1c990a3b2abe57969ebced80fb16a0e3bc4bafb81fca3ec0096016","sha256:85870d9f4
+1b03aa81551a974ff8708960ef4d696ded8d76f33e53744793b41fe","sha256:1602fc9289968ee
+66b57f690c42de6f041b68aef2a479034b0064665fe24e7f9","sha256:f16048bf01654f62b9887
+0b789b8b555972798505dab09e8487fa4782836f6a9","sha256:7a4ebe8db6da8c0567aad1753ef
+ef98ba9a627861651898fc4e8dcf44004b51f","sha256:2aef2630d579ba24094f643441fa6f369
+deb08b17c287b73c832fa731d883c06","sha256:4ff55c94d65831300b810eeff445ca64f964580
+042a706e1c40f69530b66b39a","sha256:20c24436ac8748aa62e728ac6b734442c2cafb5618785
+4c7702c0aa97f267682","sha256:ff401e3ab4862aa0e93b504b00f54656d97e61cd1534b33c99b
+6122ad429cbd7","sha256:a3e68c38f754394f4c6cffb1f62872db80339bf7accae90387c85105e
+555a36c","sha256:068b23fa8217fc851430b768e10775fa7452c5885c2b4d4f7324fd53e08ddb8
+a","sha256:f144c85e1fda65d392a200612f624bf384cd1eba7b58cc565ae5c97f00d48bc3","sh
+a256:769f00155ee9035716dbc72fe090bf51d9a2f87b0408f434e5481fb2b64a09b4","sha256:8
+279fa3d3c4c75a5bf61002ef78df7bde53805a129d7bd14a7961c01d772c48f","sha256:325feee
+d274f6491209318e30e4f29c3297bd2a1aad70a445bca5da6aaf3edd5","sha256:5db38f2ef7673
+721c3a8c7acb5014c9d852afeedb60a6e4bcf34a4685cc2e260","sha256:55ec95b067d9dc092ab
+2ef26e864788bf65fb5c30b3062696c82db60a7ee5b8e","sha256:3ab537c9124e40c287286a2be
+ade725cbca0fb365583390d73be82195880a66e","sha256:14b15f446984505e3112f261f64431f
+cac4d819f4b03f77d241c43347169e7a0","sha256:72c85950ff858c994159f1053dca388530e63
+7922851edaa968fa9bc1d1b4f73","sha256:43d1857e08404cd85ecba9f12b8679e61b05c31fe31
+afe3d18fd3051351eb715","sha256:6cef4b462c5bb4b77003c8330231e7af5d2bafa732ca1dee1
+d9bc3e937423920","sha256:28762caa795dd771329ed2ad2d2a32035ca81b0990ab4aeda3800bf
+924a4c3af","sha256:af1b7be7a077fdcadc0f9b09d1f2e8794984dc3c4a5fb6fcf1d9471e9ee05
+21d","sha256:a7b1ceb49c6275cd950534be16c75437c75cf7cff7e6662f1193532ccc8655f9","
+sha256:b5999259107ec10928f8f3a88ba05b436b7c00fab8a404cb427742631df5ee71","sha256
+:1d9db4396570ee6f560b94cda86cc357afd092317030cd7eb12ea94a08b80fd9","sha256:6c758
+ef54a11100c759389013e553cb35f843ca819461ae20d7146306986bcae","sha256:face5bef690
+541d79e0caf647d9d4e485e710d81cb1865789834239cacac7abc","sha256:90d2ae1a41f993a6d
+a0a1535ca785ea6a2e8d63953c3b2187420cec895e8f09a","sha256:9cadc64974fb7b4e9177abb
+e7a3bd6472d21e660fa105e198576fc160b34a8ca","sha256:8b0f5ff09936df68327dd72290325
+2495ffcfdc31c9d8e7e0c11d7607956d311","sha256:3aff94410bd1c296509d706898fa9091873
+758468903022fd703b40f77f660a7","sha256:7c0fbc3f9fd9de251f13fc18d08f35ffaac19b033
+71946226b1be1de9c41b612","sha256:9ca3eab2e1df1a6695c5d40d8a784ae7919287e98e03994
+77207be1b0bd69423","sha256:3276e014b76783ce7fc5d5b215333d231a1a721635fed36a3be21
+80cf9a8ef9d","sha256:a3535f39e64cbf5c1739b83be5c5215827a133586c6bbe4e00d63aea589
+bdd7c","sha256:8060d375f408b5b50a90ca247b22b5f43fa7a34022280af33e38321e453b737d"
+,"sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef","sha2
+56:ea390a291f2c0d1b4c6408e9559830f3b3a5f095acd4c730b040c88e50fa616f","sha256:f8d
+a03ac954a55a08bce2fcaef7ab5d9cc444f983945aeda1b56ce7565df4915","sha256:df588a707
+f494c3d89d94521dde260a8d4b98935588aa026fa3e6b87693b2025","sha256:edd9b840d395de5
+bca2f9cf36f68d4c10d45ed5115e99073f79322fdd80a27df","sha256:c2a01a6f1c02a85047fc0
+11a50549677649d98fc69ba049d51e536b833ed3e4e","sha256:047bb970385717df5ede5481aa7
+1da33a96422deadbe2d30cc537e672414deeb","sha256:d2f41b9633f0885bb92e6ec01ce2cbecf
+d8518f5f4041e5802e09c626bf4d42d","sha256:2d952ed268d1981f392e9c5d0de8c596a05dc62
+8d687f4f0027e2a59da4e8e75","sha256:247d8af15aec372a6c1f2b0de86c3f4d5d95bf68235f2
+ee649bc73b6de7de451"]
+Info: Running service target_builder with docker-compose
+Command: docker compose -p crs_8nkgywenai -f /tmp/4p48k1iz3o/docker-compose.yaml
+run --rm target_builder
+CWD: .
+ Network crs_8nkgywenai_default Creating
+ Network crs_8nkgywenai_default Created
+ Container crs_8nkgywenai-target_builder-run-667290bec5a1 Creating
+ Container crs_8nkgywenai-target_builder-run-667290bec5a1 Created
+---------------------------------------------------------------
+vm.mmap_rnd_bits = 28
+Compiling libFuzzer to /usr/lib/libFuzzingEngine.a...  done.
+---------------------------------------------------------------
+CC=clang
+CXX=clang++ -lresolv
+CFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link
+CXXFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-stdlib=libc++
+RUSTFLAGS=--cfg fuzzing -Zsanitizer=address -Cdebuginfo=1 -Cforce-frame-pointers
+---------------------------------------------------------------
++ cd /src/GoReSym
++ go get github.com/AdamKorcz/go-118-fuzz-build/testing
+go: downloading github.com/AdamKorcz/go-118-fuzz-build 
+v0.0.0-20250520111509-a70c2aa677fa
+go: downloading github.com/AdaLogics/go-fuzz-headers 
+v0.0.0-20230811130428-ced1acdcaa24
+go: added github.com/AdaLogics/go-fuzz-headers 
+v0.0.0-20230811130428-ced1acdcaa24
+go: added github.com/AdamKorcz/go-118-fuzz-build 
+v0.0.0-20250520111509-a70c2aa677fa
++ compile_native_go_fuzzer github.com/mandiant/GoReSym/objfile FuzzObjfile 
+fuzz_objfile
+go: downloading github.com/elliotchance/orderedmap v1.4.0
+go: downloading golang.org/x/arch v0.0.0-20201008161808-52c3e6f60cff
+go: downloading golang.org/x/exp v0.0.0-20230811145659-89c5cff77bcb
+go: downloading rsc.io/binaryregexp v0.2.0
++ compile_native_go_fuzzer github.com/mandiant/GoReSym/buildinfo FuzzBuildInfo 
+fuzz_buildinfo
+OK Build target by executing the docker compose
+START Check outputs
+START 
+<agent-poc>/workdir-lf/crs_compose/996d0e808163/add
+ress/builds/agentlf-3015a6/crs/crs-libfuzzer/goresym_e5a24fc65b00/BUILD_OUT_DIR/
+build
+OK 
+<agent-poc>/workdir-lf/crs_compose/996d0e808163/add
+ress/builds/agentlf-3015a6/crs/crs-libfuzzer/goresym_e5a24fc65b00/BUILD_OUT_DIR/
+build
+OK Check outputs
+START Tag builder image
+Command: docker tag crs_8nkgywenai-target_builder 
+oss-crs-builder:crs-libfuzzer-build-agentlf-3015a6
+CWD: .
+OK Tag builder image
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/4p48k1iz3o
+OK 🧹 Cleanup Docker Compose
+OK build
+OK crs-libfuzzer
+CRS Compose Run
+START Prepare Running Environment
+START Clean up exchange directory
+OK Clean up exchange directory
+START Clean up shared directories
+START Clean up shared directory for crs-libfuzzer
+OK Clean up shared directory for crs-libfuzzer
+OK Clean up shared directories
+START Prepare combined docker compose file
+OK Prepare combined docker compose file
+START Build docker images in the combined docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_compose_agentlf-objfile-b2c759 -f 
+/tmp/i4kejatbrw/docker-compose.yaml build
+CWD: .
+time="2026-12-17T12:06:28+05:00" level=warning msg="No services to build"
+OK Build docker images in the combined docker compose file
+OK Prepare Running Environment
+START Run CRSs!
+Info: Bringing up services with docker-compose
+Command: docker compose -p crs_compose_agentlf-objfile-b2c759 -f 
+/tmp/i4kejatbrw/docker-compose.yaml up --abort-on-container-exit
+CWD: .
+ Network crs_compose_agentlf-objfile-b2c759-network Creating
+ Network crs_compose_agentlf-objfile-b2c759-infra-only-network Creating
+ Network crs_compose_agentlf-objfile-b2c759-crs-libfuzzer-network Creating
+ Network crs_compose_agentlf-objfile-b2c759-infra-only-network Created
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-exchange-1 Creating
+ Network crs_compose_agentlf-objfile-b2c759-network Created
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-builder-sidecar-1 Creating
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-exchange-1 Created
+ Network crs_compose_agentlf-objfile-b2c759-crs-libfuzzer-network Created
+ Container crs_compose_agentlf-objfile-b2c759-crs-libfuzzer_fuzzer-1 Creating
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_agentlf-objfile-b2c759-crs-libfuzzer_fuzzer-1 Created
+Attaching to crs-libfuzzer_fuzzer-1
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-runner-sidecar-1 Starting
+ Container crs_compose_agentlf-objfile-b2c759-crs-libfuzzer_fuzzer-1 Starting
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-exchange-1 Starting
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-runner-sidecar-1 Started
+ Container crs_compose_agentlf-objfile-b2c759-crs-libfuzzer_fuzzer-1 Started
+crs-libfuzzer_fuzzer-1  | fuzz_objfile
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-builder-sidecar-1 Started
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-exchange-1 Started
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_agentlf-objfile-b2c759-crs-libfuzzer_fuzzer-1 Stopping
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-exchange-1 Stopping
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-exchange-1 Stopped
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_agentlf-objfile-b2c759-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_agentlf-objfile-b2c759-crs-libfuzzer_fuzzer-1 Stopped
+OK Run CRSs!
+START 🧹 Capture Docker Compose Logs
+OK 🧹 Capture Docker Compose Logs
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/i4kejatbrw
+OK 🧹 Cleanup Docker Compose
+
+CRS Run Results
+────────────────────────────────────────
+crs-libfuzzer:
+  Patches: 0
+  POVs: 10
+    <agent-poc>/workdir-lf/crs_compose/996d0e808163/address/runs/agentlf-objfile-b2c759/crs/crs-libfuzzer/goresym_e5a24fc65b00/SUBMIT_DIR/fuzz_objfile/povs
+  Seeds: 31
+    <agent-poc>/workdir-lf/crs_compose/996d0e808163/address/runs/agentlf-objfile-b2c759/crs/crs-libfuzzer/goresym_e5a24fc65b00/SUBMIT_DIR/fuzz_objfile/seeds
+  Bug Candidates: 0
+

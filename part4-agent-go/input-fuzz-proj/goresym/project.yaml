@@ -1,0 +1,9 @@
+homepage: "https://github.com/mandiant/GoReSym"
+language: go
+main_repo: "https://github.com/mandiant/GoReSym"
+fuzzing_engines:
+  - libfuzzer
+sanitizers:
+  - address
+architectures:
+  - x86_64

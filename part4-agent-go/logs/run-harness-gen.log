@@ -1,0 +1,145 @@
+Validate Configuration for Running
+START Validate required inputs for CRS targets
+OK Validate required inputs for CRS targets
+START Validate required environment variables for CRS targets
+OK Validate required environment variables for CRS targets
+Setting up Target goresym
+CRS Compose Check Target Built
+START crs-harness-gen-claude-code
+START Check build outputs for default-build
+START 
+<agent-poc>/workdir/crs_compose/77009f24c963/addres
+s/builds/agentpoc-261883/crs/crs-harness-gen-claude-code/goresym_7f250a186743/BU
+ILD_OUT_DIR/build
+OK 
+<agent-poc>/workdir/crs_compose/77009f24c963/addres
+s/builds/agentpoc-261883/crs/crs-harness-gen-claude-code/goresym_7f250a186743/BU
+ILD_OUT_DIR/build
+START 
+<agent-poc>/workdir/crs_compose/77009f24c963/addres
+s/builds/agentpoc-261883/crs/crs-harness-gen-claude-code/goresym_7f250a186743/BU
+ILD_OUT_DIR/src
+OK 
+<agent-poc>/workdir/crs_compose/77009f24c963/addres
+s/builds/agentpoc-261883/crs/crs-harness-gen-claude-code/goresym_7f250a186743/BU
+ILD_OUT_DIR/src
+OK Check build outputs for default-build
+OK crs-harness-gen-claude-code
+CRS Compose Run
+START Prepare Running Environment
+START Clean up exchange directory
+OK Clean up exchange directory
+START Clean up shared directories
+START Clean up shared directory for crs-harness-gen-claude-code
+OK Clean up shared directory for crs-harness-gen-claude-code
+OK Clean up shared directories
+START Prepare combined docker compose file
+OK Prepare combined docker compose file
+START Build docker images in the combined docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_compose_agentpoc-hg2-ce645d -f 
+/tmp/3drh7y8qyw/docker-compose.yaml build
+CWD: .
+time="2026-12-17T11:42:30+05:00" level=warning msg="No services to build"
+OK Build docker images in the combined docker compose file
+OK Prepare Running Environment
+START Run CRSs!
+Info: Bringing up services with docker-compose
+Command: docker compose -p crs_compose_agentpoc-hg2-ce645d -f 
+/tmp/3drh7y8qyw/docker-compose.yaml up --abort-on-container-exit
+CWD: .
+ Network crs_compose_agentpoc-hg2-ce645d-crs-harness-gen-claude-code-network 
+Creating
+ Network crs_compose_agentpoc-hg2-ce645d-infra-only-network Creating
+ Network crs_compose_agentpoc-hg2-ce645d-network Creating
+ Network crs_compose_agentpoc-hg2-ce645d-crs-harness-gen-claude-code-network 
+Created
+ Network crs_compose_agentpoc-hg2-ce645d-network Created
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-runner-sidecar-1 Creating
+ Container 
+crs_compose_agentpoc-hg2-ce645d-crs-harness-gen-claude-code_harness-gen-1 
+Creating
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-builder-sidecar-1 Creating
+ Network crs_compose_agentpoc-hg2-ce645d-infra-only-network Created
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-exchange-1 Creating
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-builder-sidecar-1 Created
+ Container 
+crs_compose_agentpoc-hg2-ce645d-crs-harness-gen-claude-code_harness-gen-1 
+Created
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-exchange-1 Created
+Attaching to crs-harness-gen-claude-code_harness-gen-1
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-runner-sidecar-1 Starting
+ Container 
+crs_compose_agentpoc-hg2-ce645d-crs-harness-gen-claude-code_harness-gen-1 
+Starting
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-exchange-1 Starting
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-runner-sidecar-1 Started
+ Container 
+crs_compose_agentpoc-hg2-ce645d-crs-harness-gen-claude-code_harness-gen-1 
+Started
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-builder-sidecar-1 Started
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:31,765 
+[harness_gen] INFO Starting harness-gen: target=goresym agent=claude_code 
+language=go sanitizer=address
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:31,766 
+[harness_gen] INFO Claude home registered as log dir at /root/.claude
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:31,767 
+[harness_gen] INFO Agent work dir registered as log dir at /work/agent
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-exchange-1 Started
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:32,806 
+[harness_gen] INFO No .git found in /src, initializing git repo
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:34,203 
+[harness_gen] INFO Reference source directory: /src
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:35,001 
+[agent.claude_code] INFO Claude Code CLI version: 2.1.92 (Claude Code)
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:35,001 
+[agent.claude_code] INFO CLAUDE_CODE_OAUTH_TOKEN found, using OAuth 
+authentication (ignoring OSS_CRS LLM config)
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:35,002 
+[agent.claude_code] INFO Wrote Claude config to /root/.claude.json
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 06:42:35,005 
+[agent.claude_code] INFO Agent setup complete
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 07:01:17,161 
+[agent.claude_code] INFO Claude Code exit code: 0
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 07:01:17,164 
+[agent.claude_code] INFO Agent populated /work/harness-proj/fuzz-proj with 3 
+file(s)
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 07:01:17,164 
+[harness_gen] INFO Agent succeeded; submitting harness project 
+(fuzz-proj=/work/harness-proj/fuzz-proj, 
+target-source=/work/harness-proj/target-source)
+crs-harness-gen-claude-code_harness-gen-1  | 2026-12-17 07:01:17,381 
+[harness_gen] INFO Submitted harness project
+[Kcrs-harness-gen-claude-code_harness-gen-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container 
+crs_compose_agentpoc-hg2-ce645d-crs-harness-gen-claude-code_harness-gen-1 
+Stopping
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-exchange-1 Stopping
+ Container 
+crs_compose_agentpoc-hg2-ce645d-crs-harness-gen-claude-code_harness-gen-1 
+Stopped
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_agentpoc-hg2-ce645d-oss-crs-exchange-1 Stopped
+OK Run CRSs!
+START 🧹 Capture Docker Compose Logs
+OK 🧹 Capture Docker Compose Logs
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/3drh7y8qyw
+OK 🧹 Cleanup Docker Compose
+
+CRS Run Results
+────────────────────────────────────────
+crs-harness-gen-claude-code:
+  Patches: 0
+  POVs: 0
+  Seeds: 0
+  Bug Candidates: 0
+

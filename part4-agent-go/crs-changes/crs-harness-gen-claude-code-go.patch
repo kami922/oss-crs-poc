@@ -1,0 +1,144 @@
+Go support for crs-harness-gen-claude-code (Team-Atlanta), on top of c18a23f.
+Apply in a clone of that repository with: git apply crs-harness-gen-claude-code-go.patch
+(uv.lock changes left out: an incidental lock-file rewrite.)
+
+diff --git a/agents/claude_code.md b/agents/claude_code.md
+index d4f060e..c35b4ff 100644
+--- a/agents/claude_code.md
++++ b/agents/claude_code.md
+@@ -13,6 +13,8 @@ You are working on a **{language}** project with **{sanitizer}** sanitizer.
+ - You can iterate freely — no limit on build cycles.
+ - Your goal is NEW harnesses that exercise APIs not covered by existing harnesses.
+ 
++{language_section}
++
+ {workflow_section}
+ 
+ {validate_section}
+@@ -62,9 +64,9 @@ Download build artifacts (to validate the harness actually compiled):
+ 
+ 1. Download fuzz-proj: `libCRS download-source fuzz-proj {work_dir}/fuzz-proj`
+ 2. Download target source: `libCRS download-source target-source {work_dir}/target-src`
+-3. Explore: read `build.sh`, existing harness source files, and target-src public API headers.
++3. Explore: read `build.sh`, existing harness source files, and the target-src public API (headers, exported packages).
+ 4. Design new harness(es) targeting uncovered APIs — parsers, demuxers, codecs, format readers.
+-5. Write new harness source file(s) into `{work_dir}/fuzz-proj`.
++5. Write new harness source file(s) into `{work_dir}/fuzz-proj` (or into the target source when the language requires it; see Language Notes).
+ 6. Modify `build.sh` to compile each new harness binary and copy it to `$OUT/`.
+ 7. Build: `libCRS build-project --response-dir {work_dir}/build-resp --fuzz-proj-dir {work_dir}/fuzz-proj`
+ 8. If `retcode != 0`, inspect logs, fix errors, and rebuild.
+diff --git a/agents/claude_code.py b/agents/claude_code.py
+index 1223a7c..593b3de 100644
+--- a/agents/claude_code.py
++++ b/agents/claude_code.py
+@@ -36,6 +36,18 @@ def _load_section(section_name: str) -> str:
+     return section_path.read_text()
+ 
+ 
++def _load_language_section(language: str, work_dir: Path) -> str:
++    """Return extra instructions for ``language`` (sections/lang_<language>.md), or "".
++
++    The section is not passed through str.format(), so it may contain literal
++    braces (e.g. Go or C code); only ``{work_dir}`` is substituted.
++    """
++    section_path = _SECTIONS_DIR / f"lang_{language.lower()}.md"
++    if not section_path.is_file():
++        return ""
++    return section_path.read_text().replace("{work_dir}", str(work_dir))
++
++
+ def _load_prompt_templates() -> dict[str, str]:
+     return {
+         "agents_md": _TEMPLATE_PATH.read_text(),
+@@ -169,8 +181,11 @@ def run(
+ 
+     pre_submit_section = templates["pre_submit"].format(harness_dir=harness_dir)
+ 
++    language_section = _load_language_section(language, work_dir)
++
+     claude_md = templates["agents_md"].format(
+         language=language,
++        language_section=language_section,
+         sanitizer=sanitizer,
+         source_dir=source_dir,
+         work_dir=work_dir,
+diff --git a/agents/sections/lang_go.md b/agents/sections/lang_go.md
+new file mode 100644
+index 0000000..79c1362
+--- /dev/null
++++ b/agents/sections/lang_go.md
+@@ -0,0 +1,49 @@
++## Language Notes: Go
++
++This is a Go project. OSS-Fuzz builds Go fuzz targets as native Go fuzz tests
++through `go-118-fuzz-build`. The agent container has no Go toolchain, so compile
++only through `libCRS build-project`.
++
++**Harness form**
++- Write a native fuzz test, `func FuzzXxx(f *testing.F)`, whose body calls
++  `f.Fuzz(func(t *testing.T, data []byte, ...) { ... })`. Add seeds with `f.Add(...)`.
++- Put it in a `_test.go` file **inside the package you are fuzzing**, in the target
++  source tree, so it can call unexported functions. Fuzz argument types allowed:
++  `[]byte`, `string`, `bool`, the `int`/`uint` types, `float32`/`float64`, `byte`, `rune`.
++- The fuzz function name must appear in exactly **one** `.go` file of that package
++  directory: `compile_native_go_fuzzer` greps the directory for it and refuses to
++  build if it finds more than one file.
++
++**Building**
++- In `build.sh`, build each harness with
++  `compile_native_go_fuzzer <package import path> FuzzXxx fuzz_xxx`
++  (the import path comes from `go.mod` plus the package directory).
++- Do **not** use `compile_go_fuzzer`: it expects the legacy
++  `func Fuzz(data []byte) int` form and fails on `*testing.F` harnesses.
++- `compile_native_go_fuzzer` rewrites the harness to import
++  `github.com/AdamKorcz/go-118-fuzz-build/testing`, so that module must be required:
++  keep (or add) `go get github.com/AdamKorcz/go-118-fuzz-build/testing` in `build.sh`
++  before the compile lines.
++- Because the harness lives in the target source, edit `{work_dir}/target-src`, pass
++  `--target-source-dir {work_dir}/target-src` to `build-project`, and submit
++  `target-source/` as well as `fuzz-proj/`.
++
++**What a Go crash looks like**
++- Go has no AddressSanitizer reports. Crashes are panics (index or slice out of
++  range, nil pointer dereference, `makeslice: len out of range`) and runaway
++  allocation. In a smoke run a panic prints `panic: ...` and a goroutine stack,
++  then `libFuzzer: deadly signal`.
++- Go's security policy treats a panic on attacker-controlled input to a parser as a
++  bug, unless the input's size alone causes it.
++- **Triage an early crash by its stack before changing anything.** If the panic's
++  top frames are in *your harness* (for example you sliced `data` yourself), fix
++  the harness. If the top frames are inside the *target package* and the target
++  received input it could plausibly get in real use, it is a **candidate finding**:
++  do not add checks to the harness that filter that input away. Keep the harness,
++  write the panic message and stack to `{work_dir}/findings.md`, and submit.
++
++**Choosing entry points**
++- Prefer functions that decode untrusted bytes: file and binary formats, tables
++  and headers read from a file, wire protocols. Fuzzing a whole-file entry point
++  is fine, but a harness on an inner decoder that takes a byte slice usually
++  reaches deeper code faster.
+diff --git a/agents/sections/workflow_harness.md b/agents/sections/workflow_harness.md
+index 44cdd76..a54840a 100644
+--- a/agents/sections/workflow_harness.md
++++ b/agents/sections/workflow_harness.md
+@@ -3,7 +3,7 @@
+ 1. **Explore** — Download the fuzz-proj (`libCRS download-source fuzz-proj {work_dir}/fuzz-proj`). Read `build.sh` and existing harness source files to understand what APIs are already covered.
+ 2. **Understand target** — Download target source (`libCRS download-source target-source {work_dir}/target-src`). Explore public API headers and source files to identify parsers, codecs, demuxers, or other entry points not yet exercised.
+ 3. **Design** — Choose 1–3 new entry points to fuzz. Prefer functions that parse untrusted input or drive complex state machines not covered by existing harnesses.
+-4. **Implement** — Write new `.c`/`.cc` harness file(s) in `{work_dir}/fuzz-proj`. Update `build.sh` to compile each new harness binary and copy it to `$OUT/`.
++4. **Implement** — Write new harness file(s) in the project's language (`.c`/`.cc` for C/C++; see Language Notes for others) in `{work_dir}/fuzz-proj`, or in the target source when the language requires it. Update `build.sh` to compile each new harness binary and copy it to `$OUT/`.
+ 5. **Build** — Run `libCRS build-project --response-dir {work_dir}/build-resp --fuzz-proj-dir {work_dir}/fuzz-proj` (libCRS diffs it against the base for you). Iterate on errors. Add `--target-source-dir {work_dir}/target-src` if the target source itself needs changes.
+ 6. **Validate the harness** — A zero retcode is not enough. Download the build output (`libCRS download-build-output build {work_dir}/build-out --rebuild-id "$(cat {work_dir}/build-resp/rebuild_id)"`), confirm each new binary exists, then **run each new harness for ~20s** to prove it actually fuzzes: `{work_dir}/build-out/fuzz_foo -max_total_time=20 -rss_limit_mb=2560 {work_dir}/corpus-fuzz_foo`. Watch for non-zero `exec/s` and growing `cov:`. If it does ~0 runs, errors at startup, or crashes immediately, fix the harness and rebuild. See "Validate the New Harness".
+ 7. **Submit** — Once the build succeeds and every new harness has both been confirmed in the artifacts and completed a clean short run, copy the modified fuzz-proj to `{harness_dir}/fuzz-proj/`, and (only if you changed the target source) the modified source tree to `{harness_dir}/target-source/`.
+diff --git a/oss-crs/crs.yaml b/oss-crs/crs.yaml
+index ef6722a..cdb3728 100644
+--- a/oss-crs/crs.yaml
++++ b/oss-crs/crs.yaml
+@@ -35,6 +35,7 @@ supported_target:
+     - c
+     - c++
+     - jvm
++    - go
+   sanitizer:
+     - address
+   architecture:

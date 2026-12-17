@@ -1,0 +1,13 @@
+# Stage 2: crs-libfuzzer fuzzes the harnesses the agent wrote.
+# <go-probe>/crs-libfuzzer-go is a clone of Team-Atlanta/crs-libfuzzer
+# with ../crs-changes/crs-libfuzzer-go.patch applied.
+run_env: local
+docker_registry: local
+oss_crs_infra:
+  cpuset: "0"
+  memory: "2G"
+crs-libfuzzer:
+  cpuset: "1-3"
+  memory: "5G"
+  source:
+    local_path: <go-probe>/crs-libfuzzer-go

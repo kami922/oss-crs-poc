@@ -1,0 +1,14 @@
+crs-libfuzzer (Team-Atlanta): declare Go as a supported language. Apply in a clone with: git apply crs-libfuzzer-go.patch
+
+diff --git a/oss-crs/crs.yaml b/oss-crs/crs.yaml
+index 2c29f4b..8817001 100644
+--- a/oss-crs/crs.yaml
++++ b/oss-crs/crs.yaml
+@@ -18,6 +18,7 @@ supported_target:
+   - delta
+   language:
+   - c
++  - go
+   sanitizer:
+   - address
+   architecture:

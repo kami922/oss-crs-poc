@@ -1,0 +1,24 @@
+[compile_target] Compiling target project...
+---------------------------------------------------------------
+sysctl: setting key "vm.mmap_rnd_bits", ignoring: Read-only file system
+vm.mmap_rnd_bits = 28
+Compiling libFuzzer to /usr/lib/libFuzzingEngine.a...  done.
+---------------------------------------------------------------
+CC=clang
+CXX=clang++ -lresolv
+CFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   -Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   -Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   -Wno-error=implicit-int   -Wno-error=unknown-warning-option   -Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION -fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link
+CXXFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   -Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   -Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   -Wno-error=implicit-int   -Wno-error=unknown-warning-option   -Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION -fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link -stdlib=libc++
+RUSTFLAGS=--cfg fuzzing -Zsanitizer=address -Cdebuginfo=1 -Cforce-frame-pointers
+---------------------------------------------------------------
++ cd /src/GoReSym
++ go get github.com/AdamKorcz/go-118-fuzz-build/testing
+go: downloading github.com/AdamKorcz/go-118-fuzz-build v0.0.0-20250520111509-a70c2aa677fa
+go: downloading github.com/AdaLogics/go-fuzz-headers v0.0.0-20230811130428-ced1acdcaa24
+go: added github.com/AdaLogics/go-fuzz-headers v0.0.0-20230811130428-ced1acdcaa24
+go: added github.com/AdamKorcz/go-118-fuzz-build v0.0.0-20250520111509-a70c2aa677fa
++ compile_native_go_fuzzer github.com/mandiant/GoReSym/objfile FuzzObjfile fuzz_objfile
+go: downloading github.com/elliotchance/orderedmap v1.4.0
+go: downloading golang.org/x/arch v0.0.0-20201008161808-52c3e6f60cff
+go: downloading golang.org/x/exp v0.0.0-20230811145659-89c5cff77bcb
+go: downloading rsc.io/binaryregexp v0.2.0
++ compile_native_go_fuzzer github.com/mandiant/GoReSym/buildinfo FuzzBuildInfo fuzz_buildinfo

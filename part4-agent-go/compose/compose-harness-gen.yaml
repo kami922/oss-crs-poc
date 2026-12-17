@@ -1,0 +1,20 @@
+# Stage 1: crs-harness-gen-claude-code writes fuzz harnesses for a target that has none.
+# <agent-poc>/crs-harness-gen-claude-code is a clone of Team-Atlanta/crs-harness-gen-claude-code
+# with ../crs-changes/crs-harness-gen-claude-code-go.patch applied.
+# CLAUDE_CODE_OAUTH_TOKEN is read from the shell environment when `oss-crs run` starts;
+# the token itself is never written to this file.
+run_env: local
+docker_registry: local
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "4G"
+crs-harness-gen-claude-code:
+  cpuset: "2-9"
+  memory: "10G"
+  llm_budget: 10
+  source:
+    local_path: <agent-poc>/crs-harness-gen-claude-code
+  additional_env:
+    CRS_AGENT: claude_code
+    CLAUDE_CODE_OAUTH_TOKEN: "${CLAUDE_CODE_OAUTH_TOKEN}"
+    AGENT_TIMEOUT: "1800"   # 30-minute cap on the agent

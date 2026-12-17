@@ -1,0 +1,12 @@
+# Single replay of each crash input through the agent's fuzz_objfile (GOMEMLIMIT=512MiB, -rss_limit_mb=2560)
+# file  exit_code  result  first_GoReSym_frame
+33b548c89fce4ff32f129a0604591cd2  77  runtime: out of memory  GoReSym/debug/pe.readCOFFSymbols
+35b07efac1e3ddb5dc1d541ff36cded2  71  libFuzzer: out-of-memory  -
+3bd91439cd5ca08781ffb00f6de47c5b  0  no crash  -
+5e2a8a00bd462f8348a58daa58b0fd6a  0  no crash  -
+6ef572f685a21f9eca57c2af0cfdffdf  71  libFuzzer: out-of-memory  -
+6f01d86bd2af64e72dccff73064a59e0  0  no crash  -
+730f258e0bee920154c7592fbeb1ca91  0  no crash  -
+bcf89494b35f296480dcce70782a37af  0  no crash  -
+e2c046db535c053adcce109eaa7371e8  71  libFuzzer: out-of-memory  -
+e88de57ab0608fcc3fad9c80b37cd397  77  runtime: out of memory  GoReSym/debug/pe.readCOFFSymbols
